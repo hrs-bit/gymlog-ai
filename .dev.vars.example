@@ -1,0 +1,4 @@
+# Local Cloudflare Worker development only.
+# Copy to .dev.vars and fill in real values; .dev.vars is ignored by Git.
+GROQ_API_KEY=replace_with_your_groq_api_key
+APP_ACCESS_TOKEN=replace_with_a_long_random_token

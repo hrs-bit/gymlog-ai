@@ -1,11 +1,17 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827">
-<title>GymLog</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>GymLog — Performance Studio</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header><div><div class="eyebrow">PERSONAL TRAINING LOG</div><h1>GymLog</h1></div><button id="exportBtn" class="iconbtn" title="Export data">↥</button></header>
+<header class="app-header">
+  <div class="brand-lockup">
+    <div class="brand-mark" aria-hidden="true">G</div>
+    <div><div class="eyebrow">PERSONAL PERFORMANCE STUDIO</div><h1>GymLog<span class="brand-period">.</span></h1></div>
+  </div>
+  <div class="header-status"><span class="status-dot"></span><span>OFFLINE READY</span></div>
+</header>
 <main>
 <section id="dashboard" class="view active"><h2>Overview</h2><div class="grid stats"><div class="card"><span>Workouts this month</span><strong id="monthCount">0</strong></div><div class="card"><span>Workout streak</span><strong id="streak">0 days</strong></div><div class="card"><span>Latest weight</span><strong id="latestWeight">—</strong></div><div class="card"><span>Total sessions</span><strong id="totalSessions">0</strong></div></div><div class="card"><div class="cardhead"><h3>Recent activity</h3><button class="textbtn" data-go="history">View all</button></div><div id="recent"></div></div><div class="card"><h3>Quick start</h3><p class="muted">Log your next session and build your training history.</p><button class="primary" data-go="workout">Start workout</button></div></section>
 <section id="workout" class="view"><h2>Log workout</h2><form id="workoutForm"><label>Workout name<input id="workoutName" placeholder="e.g. Push Day" required></label><div id="exerciseRows"></div><button type="button" class="secondary" id="addExercise">+ Add exercise</button><label>Notes<textarea id="workoutNotes" rows="2" placeholder="Optional notes"></textarea></label><button class="primary" type="submit">Save workout</button></form></section>
@@ -41,6 +47,27 @@
     <small id="aiStatus" class="muted">AI requests require an internet connection.</small>
   </div>
 </section>
-</main><nav><button class="nav active" data-view="dashboard">⌂<span>Home</span></button><button class="nav" data-view="workout">＋<span>Train</span></button><button class="nav" data-view="progress">◫<span>Progress</span></button><button class="nav" data-view="history">▤<span>History</span></button><button class="nav" data-view="routines">≡<span>Routines</span></button><button class="nav" data-view="planner">⚙<span>Plan</span></button><button class="nav" data-view="coach">✦<span>Coach</span></button></nav>
+</main>
+<div class="bottom-shell" aria-label="App navigation">
+  <nav class="primary-nav" aria-label="Primary navigation">
+    <button class="nav active" data-view="dashboard" aria-label="Home"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Home</span></button>
+    <button class="nav" data-view="workout" aria-label="Train"><span class="nav-icon" aria-hidden="true">＋</span><span class="nav-label">Train</span></button>
+    <button class="nav" data-view="planner" aria-label="Plan"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Plan</span></button>
+    <button class="nav" data-view="progress" aria-label="Progress"><span class="nav-icon" aria-hidden="true">▥</span><span class="nav-label">Progress</span></button>
+  </nav>
+  <button id="menuToggle" class="side-menu-button" type="button" aria-label="Open more options" aria-expanded="false" aria-controls="moreDrawer"><span aria-hidden="true">☰</span></button>
+</div>
+<div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+<aside id="moreDrawer" class="more-drawer" aria-hidden="true" aria-label="More GymLog options">
+  <div class="drawer-head"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>More</h2></div><button id="closeDrawer" class="drawer-close" type="button" aria-label="Close menu">×</button></div>
+  <div class="drawer-links">
+    <button class="drawer-link" data-view="history"><span class="drawer-icon">▤</span><span><strong>Workout history</strong><small>Review your past sessions</small></span><span class="drawer-arrow">›</span></button>
+    <button class="drawer-link" data-view="routines"><span class="drawer-icon">≡</span><span><strong>Routines</strong><small>Manage saved workouts</small></span><span class="drawer-arrow">›</span></button>
+    <button class="drawer-link" data-view="coach"><span class="drawer-icon">✦</span><span><strong>AI Coach</strong><small>Ask about your training</small></span><span class="drawer-arrow">›</span></button>
+  </div>
+  <div class="drawer-divider"></div>
+  <button id="exportBtn" class="drawer-utility" type="button"><span class="drawer-icon">↥</span><span><strong>Export backup</strong><small>Download your training data</small></span></button>
+  <div class="drawer-foot">GymLog <span>·</span> Your data stays yours</div>
+</aside>
 <script src="app.js"></script>
 </body></html>

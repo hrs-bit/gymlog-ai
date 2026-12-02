@@ -36,7 +36,7 @@ npm install -g wrangler
 wrangler login
 ```
 
-Edit `wrangler.toml` and replace `https://YOUR-USERNAME.github.io` with the exact origin of your GymLog site (for a GitHub Pages project site, the origin is still `https://YOUR-USERNAME.github.io`, without the repository path).
+The project is preconfigured for your GitHub Pages origin: `https://hrs-bit.github.io`. The origin intentionally excludes the repository path `/gymlog-ai`.
 
 Generate a long personal access token:
 
@@ -58,6 +58,20 @@ wrangler deploy
 ```
 
 Wrangler prints your Worker URL, typically `https://gymlog-ai-gateway.<your-subdomain>.workers.dev`.
+
+
+### GitHub Actions secrets (optional automated Worker deployment)
+
+A `.env.example` and `.dev.vars.example` are included as templates. Copy `.dev.vars.example` to `.dev.vars` only for local Worker development; `.dev.vars` is ignored by Git. **Never commit a real `.env`, `.dev.vars`, Groq key, or access token.** GitHub Pages serves static files and cannot securely read private `.env` values.
+
+For automatic Worker deployment from GitHub, open **Repository → Settings → Secrets and variables → Actions → New repository secret** and add these four secrets:
+
+- `CLOUDFLARE_API_TOKEN` — a Cloudflare API token with permission to deploy Workers.
+- `CLOUDFLARE_ACCOUNT_ID` — your Cloudflare account ID.
+- `GROQ_API_KEY` — your Groq API key.
+- `APP_ACCESS_TOKEN` — the same long random access token entered in GymLog's AI connection settings.
+
+Then run **Actions → Deploy GymLog AI Worker → Run workflow**. The workflow transfers the two application secrets directly into Cloudflare Workers; it does not place them in the website bundle or repository files.
 
 ### 3. Connect the PWA
 
