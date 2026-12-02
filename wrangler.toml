@@ -1,0 +1,9 @@
+name = "gymlog-ai-gateway"
+main = "worker.js"
+compatibility_date = "2026-12-02"
+
+[vars]
+# Replace with the exact origin hosting your PWA, e.g. https://username.github.io
+ALLOWED_ORIGIN = "https://YOUR-USERNAME.github.io"
+# You can change this without editing the app frontend.
+GROQ_MODEL = "openai/gpt-oss-20b"

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#111827">
+<title>GymLog</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="eyebrow">PERSONAL TRAINING LOG</div><h1>GymLog</h1></div><button id="exportBtn" class="iconbtn" title="Export data">↥</button></header>
+<main>
+<section id="dashboard" class="view active"><h2>Overview</h2><div class="grid stats"><div class="card"><span>Workouts this month</span><strong id="monthCount">0</strong></div><div class="card"><span>Workout streak</span><strong id="streak">0 days</strong></div><div class="card"><span>Latest weight</span><strong id="latestWeight">—</strong></div><div class="card"><span>Total sessions</span><strong id="totalSessions">0</strong></div></div><div class="card"><div class="cardhead"><h3>Recent activity</h3><button class="textbtn" data-go="history">View all</button></div><div id="recent"></div></div><div class="card"><h3>Quick start</h3><p class="muted">Log your next session and build your training history.</p><button class="primary" data-go="workout">Start workout</button></div></section>
+<section id="workout" class="view"><h2>Log workout</h2><form id="workoutForm"><label>Workout name<input id="workoutName" placeholder="e.g. Push Day" required></label><div id="exerciseRows"></div><button type="button" class="secondary" id="addExercise">+ Add exercise</button><label>Notes<textarea id="workoutNotes" rows="2" placeholder="Optional notes"></textarea></label><button class="primary" type="submit">Save workout</button></form></section>
+<section id="progress" class="view"><h2>Body & strength</h2><form id="weightForm" class="card compact"><label>Body weight (kg)<input id="weightInput" type="number" step="0.1" required placeholder="70.0"></label><label>Date<input id="weightDate" type="date" required></label><button class="primary" type="submit">Save weight</button></form><div class="card"><h3>Weight history</h3><div id="weightHistory"></div></div><form id="measureForm" class="card compact"><h3>Measurements (cm)</h3><label>Date<input id="measureDate" type="date" required></label><div class="grid two"><label>Waist<input type="number" step="0.1" id="waist"></label><label>Chest<input type="number" step="0.1" id="chest"></label><label>Arms<input type="number" step="0.1" id="arms"></label><label>Thighs<input type="number" step="0.1" id="thighs"></label></div><button class="primary" type="submit">Save measurements</button></form><div class="card"><h3>Measurements history</h3><div id="measureHistory"></div></div></section>
+<section id="history" class="view"><h2>Workout history</h2><div id="historyList"></div></section>
+<section id="planner" class="view"><h2>Equipment & weekly plan</h2><div class="card"><p class="muted">Select the machines and equipment available in your gym. Your weekly plan will only use selected equipment.</p><div id="equipmentChoices" class="equipment"></div><label>Add equipment<input id="customEquipment" placeholder="e.g. Hack squat machine"></label><button class="secondary" id="addEquipment">+ Add to list</button><label>Training days per week<select id="trainingDays"><option value="3">3 days</option><option value="4">4 days</option><option value="5" selected>5 days</option><option value="6">6 days</option></select></label><button class="primary" id="generatePlan">Generate my weekly plan</button></div><div id="generatedPlan"></div></section>
+<section id="routines" class="view"><h2>Routines</h2><form id="routineForm" class="card compact"><label>Routine name<input id="routineName" required placeholder="e.g. Upper Body"></label><label>Exercises (one per line)<textarea id="routineExercises" rows="4" required placeholder="Bench press&#10;Shoulder press&#10;Triceps pushdown"></textarea></label><button class="primary">Save routine</button></form><div id="routineList"></div></section>
+<section id="coach" class="view">
+  <h2>AI Coach</h2>
+  <div class="card privacy-note"><strong>Private-by-design setup</strong><p class="muted">Your workout log stays on this device. When you ask the coach, GymLog sends your message and, only when you tick the box, a summary of your training data to your configured AI gateway and model provider. Do not send medical records or identifying information.</p></div>
+  <div class="card compact">
+    <h3>AI connection</h3>
+    <label>Cloudflare Worker URL<input id="aiEndpoint" type="url" inputmode="url" placeholder="https://your-worker.your-subdomain.workers.dev/coach"></label>
+    <label>Personal access token<input id="aiToken" type="password" autocomplete="off" placeholder="Your Worker access token"></label>
+    <button class="secondary" id="saveAIConfig" type="button">Save AI connection</button>
+    <small id="aiConfigStatus" class="muted">AI is not configured yet. Your tracker works without it.</small>
+  </div>
+  <div class="card">
+    <div class="cardhead"><h3>Ask GymLog</h3><button class="textbtn" id="clearAIChat" type="button">Clear chat</button></div>
+    <div class="quick-prompts">
+      <button class="chip" data-prompt="Review my recent training and identify the three most useful improvements.">Review my progress</button>
+      <button class="chip" data-prompt="Create a balanced weekly workout plan using only my selected equipment. Explain the split, exercises, sets and reps.">Plan my week</button>
+      <button class="chip" data-prompt="Help me choose a suitable alternative for an exercise. Ask me which exercise if I have not specified one.">Replace an exercise</button>
+      <button class="chip" data-prompt="Check my recent training for possible muscle-group gaps and explain any limitations in the data.">Check muscle coverage</button>
+    </div>
+    <div id="aiChat" class="chat-log" aria-live="polite"><div class="chat-empty">Ask about your training, your plan or an exercise.</div></div>
+    <label class="consent"><input id="includeTrainingData" type="checkbox"> Include my workout history, selected equipment and saved plan with this request</label>
+    <form id="aiChatForm" class="chat-form">
+      <label class="sr-only" for="aiMessage">Message for GymLog AI Coach</label>
+      <textarea id="aiMessage" rows="2" maxlength="3000" placeholder="Ask your coach…" required></textarea>
+      <button class="primary" id="sendAI" type="submit">Send to AI Coach</button>
+    </form>
+    <small id="aiStatus" class="muted">AI requests require an internet connection.</small>
+  </div>
+</section>
+</main><nav><button class="nav active" data-view="dashboard">⌂<span>Home</span></button><button class="nav" data-view="workout">＋<span>Train</span></button><button class="nav" data-view="progress">◫<span>Progress</span></button><button class="nav" data-view="history">▤<span>History</span></button><button class="nav" data-view="routines">≡<span>Routines</span></button><button class="nav" data-view="planner">⚙<span>Plan</span></button><button class="nav" data-view="coach">✦<span>Coach</span></button></nav>
+<script src="app.js"></script>
+</body></html>
